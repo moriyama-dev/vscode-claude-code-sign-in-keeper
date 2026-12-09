@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#1c2638"/>
+  <!-- key shaft and teeth -->
+  <path d="M132 132 L200 200" fill="none" stroke="#e58a5c" stroke-width="26" stroke-linecap="round"/>
+  <path d="M164 164 L184 144" fill="none" stroke="#e58a5c" stroke-width="20" stroke-linecap="round"/>
+  <path d="M188 188 L204 172" fill="none" stroke="#e58a5c" stroke-width="20" stroke-linecap="round"/>
+  <!-- key head, a clock face -->
+  <circle cx="100" cy="100" r="60" fill="#e58a5c"/>
+  <circle cx="100" cy="100" r="40" fill="#1c2638"/>
+  <path d="M100 100 V74 M100 100 L118 112" fill="none" stroke="#f4f1ea" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="6" fill="#f4f1ea"/>
+</svg>

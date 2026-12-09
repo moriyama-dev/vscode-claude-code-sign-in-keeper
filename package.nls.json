@@ -1,0 +1,21 @@
+{
+  "description": "See when Claude Code's sign-in ends on each machine you connect to, and renew it from one button: a 1-year token or the normal sign-in.",
+  "viewContainer.title": "Claude Code Sign-in",
+  "view.servers.name": "Machines",
+  "command.refresh.title": "Check Again",
+  "command.renew.title": "Renew Sign-in…",
+  "command.issueLongLived.title": "Issue a 1-Year Token",
+  "command.renewLogin.title": "Sign In Again Normally",
+  "command.removeLongLived.title": "Stop Using the 1-Year Token",
+  "command.openRevokePage.title": "Log Out an Old Token on claude.ai",
+  "command.markRevoked.title": "I Logged It Out",
+  "command.forgetServer.title": "Remove from the List",
+  "command.showLog.title": "Show Log",
+  "command.reportIssue.title": "Report an Issue",
+  "command.requestFeature.title": "Request a Feature",
+  "command.openRepository.title": "Open on GitHub",
+  "config.title": "Sign-in Keeper for Claude Code",
+  "config.statusBar.enabled": "Show the days left of Claude Code's sign-in in the status bar.",
+  "config.warningDays": "Warn when Claude Code's sign-in has fewer days left than this.",
+  "config.timeZone": "Time zone for the dates shown, such as `America/Toronto`. Leave empty to use the time zone of the machine the extension runs on (on a remote server this is often UTC). Use your own time zone so that sign-in times match those claude.ai shows."
+}

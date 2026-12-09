@@ -1,0 +1,119 @@
+name: Publish
+
+# A version tag (v0.1.0, ...) builds, tests and publishes that version to the
+# Visual Studio Marketplace through Trusted Publishing and to Open VSX, then
+# attaches the .vsix to a GitHub release. Running the workflow by hand does everything
+# except publishing, so the pipeline can be checked without releasing.
+#
+# The macOS job runs the same tests on a macOS runner first.
+#
+# Two jobs after that on purpose: the build job installs every dev dependency and runs
+# the tests with a read-only token and no publishing rights. Only the
+# publish job can mint the Marketplace credential, read the Open VSX token
+# and write the release, and it installs nothing but the pinned packages
+# from package-lock.json, with their install scripts turned off.
+#
+# Actions are pinned to full commit SHAs so a moved tag cannot change them.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    uses: ./.github/workflows/macos-test.yml
+    permissions:
+      contents: read
+
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - run: npm ci
+
+      - name: Check that the tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+            exit 1
+          fi
+
+      - run: npm run typecheck
+      - run: npm run lint
+
+      # The integration tests start a real VS Code, which needs a display.
+      - name: Test
+        run: |
+          command -v xvfb-run >/dev/null || (sudo apt-get update && sudo apt-get install -y xvfb)
+          xvfb-run -a npm test
+
+      - run: npm run package
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vsix
+          path: release/*.vsix
+          if-no-files-found: error
+
+  publish:
+    needs: [macos, build]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      # Exchanged for a short-lived Marketplace credential; no stored token is needed.
+      id-token: write
+      # Creates the GitHub release.
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # Only for vsce and ovsx, at the versions in package-lock.json; no install scripts run.
+      - run: npm ci --ignore-scripts
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: vsix
+          path: release
+
+      - name: Publish to the Visual Studio Marketplace
+        run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath release/*.vsix
+
+      # --skip-duplicate on both lets a failed run be retried after the other registry already has the version.
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx --no-install ovsx publish --skip-duplicate --packagePath "release/vscode-claude-code-sign-in-keeper-${GITHUB_REF_NAME#v}.vsix"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # The release notes are this version's section of CHANGELOG.md.
+          awk -v v="$version" '
+            $0 ~ "^## " v "( |$)" { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" release/*.vsix --title "$GITHUB_REF_NAME" --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"

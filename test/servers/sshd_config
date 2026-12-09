@@ -1,0 +1,12 @@
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PubkeyAuthentication yes
+AuthorizedKeysFile /home/tester/.ssh/authorized_keys
+AllowUsers tester
+# Remote-SSH and the sign-in's localhost callback both need port forwarding.
+AllowTcpForwarding local
+X11Forwarding no
+PermitTunnel no
+GatewayPorts no

@@ -1,0 +1,275 @@
+{
+  "name": "vscode-claude-code-sign-in-keeper",
+  "displayName": "Sign-in Keeper for Claude Code",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "moriyama-dev",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "Yoshiro Moriyama"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moriyama-dev/vscode-claude-code-sign-in-keeper.git"
+  },
+  "homepage": "https://github.com/moriyama-dev/vscode-claude-code-sign-in-keeper#readme",
+  "bugs": {
+    "url": "https://github.com/moriyama-dev/vscode-claude-code-sign-in-keeper/issues"
+  },
+  "engines": {
+    "vscode": "^1.140.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "remote ssh",
+    "sign in",
+    "token",
+    "setup-token",
+    "status bar"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claudeCodeSignInKeeper",
+          "title": "%viewContainer.title%",
+          "icon": "images/activity-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeCodeSignInKeeper": [
+        {
+          "id": "claudeCodeSignInKeeper.servers",
+          "name": "%view.servers.name%"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "claudeCodeSignInKeeper.refresh",
+        "title": "%command.refresh.title%",
+        "category": "Claude Code Sign-in",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.renew",
+        "title": "%command.renew.title%",
+        "category": "Claude Code Sign-in",
+        "icon": "$(key)"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.issueLongLived",
+        "title": "%command.issueLongLived.title%",
+        "category": "Claude Code Sign-in"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.renewLogin",
+        "title": "%command.renewLogin.title%",
+        "category": "Claude Code Sign-in"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.removeLongLived",
+        "title": "%command.removeLongLived.title%",
+        "category": "Claude Code Sign-in"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.openRevokePage",
+        "title": "%command.openRevokePage.title%",
+        "category": "Claude Code Sign-in",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.markRevoked",
+        "title": "%command.markRevoked.title%",
+        "category": "Claude Code Sign-in",
+        "icon": "$(check)"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.forgetServer",
+        "title": "%command.forgetServer.title%",
+        "category": "Claude Code Sign-in",
+        "icon": "$(close)"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.showLog",
+        "title": "%command.showLog.title%",
+        "category": "Claude Code Sign-in"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.reportIssue",
+        "title": "%command.reportIssue.title%",
+        "category": "Claude Code Sign-in"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.requestFeature",
+        "title": "%command.requestFeature.title%",
+        "category": "Claude Code Sign-in"
+      },
+      {
+        "command": "claudeCodeSignInKeeper.openRepository",
+        "title": "%command.openRepository.title%",
+        "category": "Claude Code Sign-in"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "claudeCodeSignInKeeper.renew",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "navigation@1"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.refresh",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "navigation@2"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.issueLongLived",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "1_renew@1"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.renewLogin",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "1_renew@2"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.removeLongLived",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "1_renew@3"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.openRevokePage",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "2_revoke@1"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.showLog",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "3_log@1"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.reportIssue",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "4_feedback@1"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.requestFeature",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "4_feedback@2"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.openRepository",
+          "when": "view == claudeCodeSignInKeeper.servers",
+          "group": "4_feedback@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "claudeCodeSignInKeeper.renew",
+          "when": "view == claudeCodeSignInKeeper.servers && viewItem == currentServer",
+          "group": "inline"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.forgetServer",
+          "when": "view == claudeCodeSignInKeeper.servers && viewItem == otherServer",
+          "group": "inline"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.openRevokePage",
+          "when": "view == claudeCodeSignInKeeper.servers && viewItem =~ /^revocation/",
+          "group": "inline@1"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.markRevoked",
+          "when": "view == claudeCodeSignInKeeper.servers && viewItem == revocationHere",
+          "group": "inline@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "claudeCodeSignInKeeper.markRevoked",
+          "when": "false"
+        },
+        {
+          "command": "claudeCodeSignInKeeper.forgetServer",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "claudeCodeSignInKeeper.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "order": 0,
+          "markdownDescription": "%config.statusBar.enabled%"
+        },
+        "claudeCodeSignInKeeper.warningDays": {
+          "type": "number",
+          "default": 7,
+          "minimum": 1,
+          "maximum": 60,
+          "order": 1,
+          "markdownDescription": "%config.warningDays%"
+        },
+        "claudeCodeSignInKeeper.timeZone": {
+          "type": "string",
+          "default": "",
+          "order": 2,
+          "markdownDescription": "%config.timeZone%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs --production",
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:tests": "node esbuild.mjs --tests",
+    "test:unit": "npm run build:tests && node --test \"out/test/unit/*.test.js\"",
+    "test:integration": "npm run build && npm run build:tests && vscode-test",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "node -e \"require('fs').mkdirSync('release',{recursive:true})\" && vsce package --no-dependencies --out release/"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.20.5",
+    "@types/vscode": "1.140.0",
+    "@vscode/test-cli": "0.0.15",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.14.0",
+    "ovsx": "1.3.0",
+    "prettier": "3.9.10",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

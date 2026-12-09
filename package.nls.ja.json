@@ -1,0 +1,21 @@
+{
+  "description": "接続先ごとに Claude Code のログインがいつ切れるかを表示し、ボタン1つで更新します（1年トークンか普通のログイン）。",
+  "viewContainer.title": "Claude Code のログイン",
+  "view.servers.name": "マシン",
+  "command.refresh.title": "もう一度確認する",
+  "command.renew.title": "ログインを更新…",
+  "command.issueLongLived.title": "1年トークンを発行する",
+  "command.renewLogin.title": "普通にログインし直す",
+  "command.removeLongLived.title": "1年トークンを使うのをやめる",
+  "command.openRevokePage.title": "古いトークンを claude.ai でログアウトする",
+  "command.markRevoked.title": "ログアウトした",
+  "command.forgetServer.title": "一覧から消す",
+  "command.showLog.title": "ログを表示",
+  "command.reportIssue.title": "問題を報告",
+  "command.requestFeature.title": "要望を伝える",
+  "command.openRepository.title": "GitHub を開く",
+  "config.title": "Sign-in Keeper for Claude Code",
+  "config.statusBar.enabled": "Claude Code のログインの残り日数を、ステータスバーに表示します。",
+  "config.warningDays": "Claude Code のログインの残り日数がこれより少なくなったら知らせます。",
+  "config.timeZone": "表示する日時のタイムゾーン（例: `America/Toronto`）。空のときは、拡張が動いているマシンのタイムゾーンを使います（リモートのサーバーでは UTC のことが多い）。claude.ai に表示されるサインイン日時と合わせるには、自分のタイムゾーンを入れてください。"
+}
