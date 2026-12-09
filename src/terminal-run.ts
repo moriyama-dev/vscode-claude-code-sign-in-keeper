@@ -85,9 +85,11 @@ export async function runInTerminal(options: {
     folder = await fs.mkdtemp(path.join(os.tmpdir(), 'sik-'));
     await fs.chmod(folder, 0o700);
     log = path.join(folder, 'terminal.log');
+    // The BSD `script` on macOS writes its file only every 30 seconds unless told
+    // to flush each write (-F); the token has to be read as soon as it appears.
     const shellArgs =
       process.platform === 'darwin'
-        ? ['-q', log, options.claude, ...options.args]
+        ? ['-q', '-F', log, options.claude, ...options.args]
         : ['-q', '-f', '-c', [options.claude, ...options.args].map(shellQuote).join(' '), log];
     // `script` on Linux runs the command line through $SHELL: make that a POSIX shell, whatever the login shell is.
     terminalOptions = { name: options.name, shellPath: script, shellArgs, env: { SHELL: '/bin/sh' } };
